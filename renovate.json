@@ -2,5 +2,24 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "lockFileMaintenance": { "enabled": true },
+  "packageRules": [
+    {
+      "description": "Update uv.lock even if the new version satisfies the range in pyproject.toml",
+      "matchManagers": ["pep621"],
+      "rangeStrategy": "update-lockfile"
+    },
+    {
+      "description": "Minor and patch releases merge themselves after 3 days once CI passes",
+      "matchUpdateTypes": ["minor", "patch"],
+      "minimumReleaseAge": "3 days",
+      "automerge": true
+    },
+    {
+      "description": "Review setup-uv manually, it runs in the publish job with access to the PyPI credentials",
+      "matchPackageNames": ["astral-sh/setup-uv"],
+      "automerge": false
+    }
   ]
 }

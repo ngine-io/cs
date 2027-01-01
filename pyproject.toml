@@ -42,8 +42,8 @@ Issues = "https://github.com/ngine-io/cs/issues"
 
 [dependency-groups]
 dev = [
-    "aiohttp",
-    "pygments",
+    "aiohttp>=3",
+    "pygments>=2",
     "pytest>=8",
     "pytest-cov>=5",
     "ruff>=0.14",
