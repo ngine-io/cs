@@ -569,8 +569,8 @@ provides-extras = ["async", "highlight"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "aiohttp" },
-    { name = "pygments" },
+    { name = "aiohttp", specifier = ">=3" },
+    { name = "pygments", specifier = ">=2" },
     { name = "pytest", specifier = ">=8" },
     { name = "pytest-cov", specifier = ">=5" },
     { name = "ruff", specifier = ">=0.14" },
